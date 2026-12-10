@@ -1221,3 +1221,49 @@ button{
 #clueList .list-item.read:hover {
     background: rgba(0,229,255,.04) !important;
 }
+
+
+/* =================================
+   MESSAGE DETAIL - MOBILE RESPONSIVE
+================================= */
+
+#messageDetailMedia {
+    width: 100%;
+    margin: 18px 0;
+}
+
+#messageDetailMedia img,
+#messageDetailMedia video {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    max-height: 620px;
+    object-fit: contain;
+    margin: 12px auto;
+}
+
+#messageDetailTitle {
+    overflow-wrap: anywhere;
+}
+
+#messageDetailContent {
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    line-height: 1.8;
+}
+
+#messageList .unread-dot {
+    flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+    #messageDetailMedia img,
+    #messageDetailMedia video {
+        max-height: 420px;
+    }
+
+    #messageDetailContent {
+        font-size: 14px;
+    }
+}
