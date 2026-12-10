@@ -1050,18 +1050,11 @@ if (submitReport) {
 }
 
 
-/* ==================================================
-   16. MY REPORT LIST
-   ver.12.11.2
-
-   UPDATE
-   - 제출 완료 항목 submitted 클래스 적용
-   - 기존 목록 정렬 및 상세보기 유지
-================================================== */
-
-const myReportListPage = getElement("myReportListPage");
-const myReportDetailPage = getElement("myReportDetailPage");
-const myReportList = getElement("myReportList");
+/* =========================================================
+   PART 16
+   MY REPORT LIST
+   ver.12.11
+========================================================= */
 
 function renderMyReports() {
 
@@ -1084,11 +1077,11 @@ function renderMyReports() {
         return;
     }
 
-    myReports.forEach(report => {
+    myReports.forEach((report, index) => {
 
         makeListItem(
             myReportList,
-            report.clueTitle || "단서 보고서",
+            `CLUE ${index + 1} | ${report.clueTitle || "단서 보고서"}`,
             "VIEW",
             () => openMyReport(report),
             "submitted"
