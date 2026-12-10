@@ -337,186 +337,53 @@
     </div>
 
 
-/* =========================================================
-   19. MESSAGE READ
-========================================================= */
+<!-- ==================================================
+     MESSAGE
+================================================== -->
 
-const messageListPage = getElement("messageListPage");
-const messageDetailPage = getElement("messageDetailPage");
-const messageList = getElement("messageList");
+<div id="message" class="tab-content">
 
-let messageData = [];
+    <!-- MESSAGE LIST -->
+    <div id="messageListPage">
 
-function getReadMessageIds() {
+        <div class="case-box">
 
-    try {
-        return JSON.parse(
-            localStorage.getItem("readMessages_" + participantCode) || "[]"
-        );
-    } catch (error) {
-        return [];
-    }
+            <p><strong>MESSAGE INBOX</strong></p>
 
-}
+            <div class="list-box" id="messageList">
+                <!-- Firebase 메시지 자동 표시 -->
+            </div>
 
-function markMessageAsRead(messageId) {
+        </div>
 
-    const readIds = getReadMessageIds();
+    </div>
 
-    if (!readIds.includes(messageId)) {
+    <!-- MESSAGE DETAIL -->
+    <div id="messageDetailPage" hidden>
 
-        readIds.push(messageId);
+        <div class="case-box">
 
-        localStorage.setItem(
-            "readMessages_" + participantCode,
-            JSON.stringify(readIds)
-        );
+            <div class="detail-toolbar">
 
-    }
+                <button type="button" id="backMessageList">
+                    ← BACK TO MESSAGES
+                </button>
 
-}
+            </div>
 
-function renderMessages() {
+            <p>
+                <strong id="messageDetailTitle">MESSAGE</strong>
+            </p>
 
-    if (!messageList) return;
+            <div id="messageDetailMedia"></div>
 
-    messageList.innerHTML = "";
+            <div id="messageDetailContent"></div>
 
-    const publishedMessages = messageData
-        .filter(item => item.status === "Published")
-        .sort((a, b) =>
-            timestampValue(a.createdAt) -
-            timestampValue(b.createdAt)
-        );
+        </div>
 
-    if (publishedMessages.length === 0) {
-        showEmpty(messageList, "새로운 메시지가 없습니다.");
-        return;
-    }
+    </div>
 
-    const readIds = getReadMessageIds();
-
-    publishedMessages.forEach((item, index) => {
-
-        const isRead = readIds.includes(item.id);
-
-        const row = document.createElement("button");
-        row.type = "button";
-        row.className = `list-item ${isRead ? "read" : "unread"}`;
-
-        const dot = document.createElement("span");
-        dot.className = "unread-dot";
-
-        if (isRead) {
-            dot.style.visibility = "hidden";
-        }
-
-        const title = document.createElement("span");
-        title.className = "item-title";
-        title.textContent =
-            `MESSAGE ${index + 1} | ${item.title || "제목 없음"}`;
-
-        const status = document.createElement("span");
-        status.className = "item-status";
-        status.textContent = "VIEW";
-
-        row.append(dot, title, status);
-
-        row.addEventListener("click", () => openMessage(item));
-
-        messageList.appendChild(row);
-
-    });
-
-}
-
-function openMessage(item) {
-
-    markMessageAsRead(item.id);
-    renderMessages();
-
-    hideElement(messageListPage);
-    showElement(messageDetailPage);
-
-    setText(
-        getElement("messageDetailTitle"),
-        item.title || "MESSAGE"
-    );
-
-    formatContent(
-        getElement("messageDetailContent"),
-        item.content || ""
-    );
-
-    const media = getElement("messageDetailMedia");
-
-    if (!media) return;
-
-    media.innerHTML = "";
-
-    const mediaUrl =
-        typeof item.media === "string"
-            ? item.media.trim()
-            : "";
-
-    if (/^https?:\/\//i.test(mediaUrl)) {
-
-        let mediaElement;
-
-        if (/\.(mp4|mov|webm|ogg)(?:$|[?#])/i.test(mediaUrl)) {
-
-            mediaElement = document.createElement("video");
-            mediaElement.controls = true;
-            mediaElement.playsInline = true;
-
-        } else {
-
-            mediaElement = document.createElement("img");
-            mediaElement.alt = "MESSAGE IMAGE";
-
-        }
-
-        mediaElement.src = mediaUrl;
-        media.appendChild(mediaElement);
-
-    }
-
-}
-
-getElement("backMessageList")?.addEventListener("click", () => {
-
-    hideElement(messageDetailPage);
-    showElement(messageListPage);
-
-});
-
-/* MESSAGE FIRESTORE */
-
-if (isMainPage && participantCode) {
-
-    db.collection("message").onSnapshot(snapshot => {
-
-        messageData = [];
-
-        snapshot.forEach(doc => {
-
-            messageData.push({
-                id: doc.id,
-                ...doc.data()
-            });
-
-        });
-
-        renderMessages();
-
-    }, error => {
-
-        console.error("MESSAGE 불러오기 실패:", error);
-        showEmpty(messageList, "메시지를 불러오지 못했습니다.");
-
-    });
-
-}
+</div>
 
 
 <!-- ================= FIREBASE ================= -->
