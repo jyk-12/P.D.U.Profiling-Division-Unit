@@ -1184,6 +1184,20 @@ function openOfficialReport(clue) {
 }
 
 /* =========================================================
+   17-2. OFFICIAL BACK BUTTON
+   ver.12.11
+========================================================= */
+
+getElement("backOfficialList")?.addEventListener("click", () => {
+
+    hideElement(officialDetailPage);
+    showElement(officialListPage);
+
+    selectedOfficial = null;
+
+});
+
+/* =========================================================
    18. FIRESTORE LISTENERS
 ========================================================= */
 
