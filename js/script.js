@@ -1271,20 +1271,179 @@ if (isMainPage && participantCode) {
    19. MESSAGE READ
 ========================================================= */
 
-const messageItems = document.querySelectorAll("#message .list-item");
+const messageListPage = getElement("messageListPage");
+const messageDetailPage = getElement("messageDetailPage");
+const messageList = getElement("messageList");
 
-messageItems.forEach(item => {
+let messageData = [];
 
-    item.addEventListener("click", () => {
+function getReadMessageIds() {
 
-        const dot = item.querySelector(".unread-dot");
+    try {
+        return JSON.parse(
+            localStorage.getItem("readMessages_" + participantCode) || "[]"
+        );
+    } catch (error) {
+        return [];
+    }
 
-        if (dot) dot.remove();
+}
 
-        item.classList.add("read");
+function markMessageAsRead(messageId) {
 
-        alert(item.textContent.trim());
+    const readIds = getReadMessageIds();
+
+    if (!readIds.includes(messageId)) {
+
+        readIds.push(messageId);
+
+        localStorage.setItem(
+            "readMessages_" + participantCode,
+            JSON.stringify(readIds)
+        );
+
+    }
+
+}
+
+function renderMessages() {
+
+    if (!messageList) return;
+
+    messageList.innerHTML = "";
+
+    const publishedMessages = messageData
+        .filter(item => item.status === "Published")
+        .sort((a, b) =>
+            timestampValue(a.createdAt) -
+            timestampValue(b.createdAt)
+        );
+
+    if (publishedMessages.length === 0) {
+        showEmpty(messageList, "새로운 메시지가 없습니다.");
+        return;
+    }
+
+    const readIds = getReadMessageIds();
+
+    publishedMessages.forEach((item, index) => {
+
+        const isRead = readIds.includes(item.id);
+
+        const row = document.createElement("button");
+        row.type = "button";
+        row.className = `list-item ${isRead ? "read" : "unread"}`;
+
+        const dot = document.createElement("span");
+        dot.className = "unread-dot";
+
+        if (isRead) {
+            dot.style.visibility = "hidden";
+        }
+
+        const title = document.createElement("span");
+        title.className = "item-title";
+        title.textContent =
+            `MESSAGE ${index + 1} | ${item.title || "제목 없음"}`;
+
+        const status = document.createElement("span");
+        status.className = "item-status";
+        status.textContent = "VIEW";
+
+        row.append(dot, title, status);
+
+        row.addEventListener("click", () => openMessage(item));
+
+        messageList.appendChild(row);
 
     });
 
+}
+
+function openMessage(item) {
+
+    markMessageAsRead(item.id);
+    renderMessages();
+
+    hideElement(messageListPage);
+    showElement(messageDetailPage);
+
+    setText(
+        getElement("messageDetailTitle"),
+        item.title || "MESSAGE"
+    );
+
+    formatContent(
+        getElement("messageDetailContent"),
+        item.content || ""
+    );
+
+    const media = getElement("messageDetailMedia");
+
+    if (!media) return;
+
+    media.innerHTML = "";
+
+    const mediaUrl =
+        typeof item.media === "string"
+            ? item.media.trim()
+            : "";
+
+    if (/^https?:\/\//i.test(mediaUrl)) {
+
+        let mediaElement;
+
+        if (/\.(mp4|mov|webm|ogg)(?:$|[?#])/i.test(mediaUrl)) {
+
+            mediaElement = document.createElement("video");
+            mediaElement.controls = true;
+            mediaElement.playsInline = true;
+
+        } else {
+
+            mediaElement = document.createElement("img");
+            mediaElement.alt = "MESSAGE IMAGE";
+
+        }
+
+        mediaElement.src = mediaUrl;
+        media.appendChild(mediaElement);
+
+    }
+
+}
+
+getElement("backMessageList")?.addEventListener("click", () => {
+
+    hideElement(messageDetailPage);
+    showElement(messageListPage);
+
 });
+
+/* MESSAGE FIRESTORE */
+
+if (isMainPage && participantCode) {
+
+    db.collection("message").onSnapshot(snapshot => {
+
+        messageData = [];
+
+        snapshot.forEach(doc => {
+
+            messageData.push({
+                id: doc.id,
+                ...doc.data()
+            });
+
+        });
+
+        renderMessages();
+
+    }, error => {
+
+        console.error("MESSAGE 불러오기 실패:", error);
+        showEmpty(messageList, "메시지를 불러오지 못했습니다.");
+
+    });
+
+}
