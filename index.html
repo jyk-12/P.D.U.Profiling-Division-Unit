@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Profile Analysis System</title>
+
+    <link rel="stylesheet" href="css/style.css">
+
+</head>
+
+<body>
+
+    <div class="login-page">
+
+        <div class="login-container">
+
+            <h1>PROFILE ANALYSIS SYSTEM</h1>
+
+            <p class="system-subtitle">
+                프로파일 분석 시스템
+            </p>
+
+            <hr>
+
+            <!-- ================= LOGIN ================= -->
+
+            <div id="loginSection">
+
+                <div class="login-title">
+                    시스템 접속
+                </div>
+
+                <div class="login-desc">
+                    코드명과 프로파일 코드를 입력하여 인증을 진행하세요.
+                </div>
+
+                <div class="input-group">
+
+                    <input
+                        type="text"
+                        id="nickname"
+                        placeholder="코드명">
+
+                </div>
+
+                <div class="input-group">
+
+                    <input
+                        type="password"
+                        id="code"
+                        placeholder="프로파일 코드">
+
+                </div>
+
+                <button id="loginBtn">
+                    LOGIN
+                </button>
+
+            </div>
+
+            <!-- ================= LOADING ================= -->
+
+            <div id="loadingSection" style="display:none;">
+
+                <div class="login-title">
+                    시스템 접속
+                </div>
+
+                <div id="loadingText" class="login-desc">
+                    접속 확인 중...
+                </div>
+
+                <div class="loading-dots">
+
+                    <span class="active"></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+
+                </div>
+
+            </div>
+
+            <!-- ================= PASSPHRASE ================= -->
+
+            <div id="passphraseSection" style="display:none;">
+
+                <div class="login-title">
+                    PASSPHRASE - MIND
+                </div>
+
+                <div class="login-desc">
+                    입력해주세요.
+                </div>
+
+                <div class="pass-display">
+
+                    <span>_</span>
+                    <span>_</span>
+                    <span>_</span>
+                    <span>_</span>
+                    <span>_</span>
+                    <span>_</span>
+                    <span>_</span>
+                    <span>_</span>
+
+                </div>
+
+                <input
+                    type="text"
+                    id="passInput"
+                    maxlength="8"
+                    autocomplete="off"
+                    autocorrect="off"
+                    autocapitalize="off"
+                    spellcheck="false">
+
+                <button id="passBtn">
+                    ENTER
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ================= FIREBASE ================= -->
+
+    <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-compat.js"></script>
+
+    <script src="js/firebase.js"></script>
+
+    <!-- ================= SCRIPT ================= -->
+
+    <script src="js/script.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>PROFILE ANALYSIS SYSTEM - ADMIN</title>
+
+    <link rel="stylesheet"
+          href="css/admin.css">
+
+</head>
+
+<body>
+
+<div class="admin-container">
+
+<!-- ========================================================= -->
+<!-- HEADER -->
+<!-- ========================================================= -->
+
+<header>
+
+    <h1>PROFILE ANALYSIS SYSTEM</h1>
+
+    <p>ADMINISTRATOR</p>
+
+</header>
+
+<!-- ========================================================= -->
+<!-- MAIN TAB -->
+<!-- ========================================================= -->
+
+<nav class="main-tabs">
+
+    <button
+        class="main-tab"
+        data-tab="activity">
+
+        ACTIVITY
+
+    </button>
+
+    <button
+        class="main-tab active"
+        data-tab="case">
+
+        CASE
+
+    </button>
+
+    <button
+        class="main-tab"
+        data-tab="clue">
+
+        CLUE
+
+    </button>
+
+    <button
+        class="main-tab"
+        data-tab="profile">
+
+        PROFILE
+
+    </button>
+
+    <button
+        class="main-tab"
+        data-tab="message">
+
+        MESSAGE
+
+    </button>
+
+</nav>
+
+<!-- ========================================================= -->
+<!-- ACTIVITY -->
+<!-- ========================================================= -->
+
+<section
+id="activity"
+class="main-content"
+style="display:none;">
+
+    <!-- ========================= -->
+    <!-- ACTIVITY LIST -->
+    <!-- ========================= -->
+
+    <div id="activityListPage">
+
+        <div id="activityList">
+
+            <!-- Firebase -->
+
+        </div>
+
+    </div>
+
+    <!-- ========================= -->
+    <!-- ACTIVITY DETAIL -->
+    <!-- ========================= -->
+
+    <div
+    id="activityDetailPage"
+    class="editor-page">
+
+        <button
+        id="backActivity"
+        class="back-btn">
+
+            ← ACTIVITY
+
+        </button>
+
+        <h2>
+
+            PARTICIPANT LOG
+
+        </h2>
+
+        <div
+        id="activityTimeline">
+
+            <!-- Firebase -->
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ========================================================= -->
+<!-- CASE -->
+<!-- ========================================================= -->
+
+<section
+id="case"
+class="main-content">
+
+    <!-- ========================= -->
+    <!-- CASE LIST -->
+    <!-- ========================= -->
+
+    <div id="caseListPage">
+
+        <div class="toolbar">
+
+            <button id="addCase">
+
+                + ADD CASE
+
+            </button>
+
+        </div>
+
+        <div id="caseList">
+
+            <!-- JS + Firebase -->
+
+        </div>
+
+    </div>
+
+    <!-- ========================= -->
+    <!-- CASE EDITOR -->
+    <!-- ========================= -->
+
+    <div
+    id="caseEditorPage"
+    class="editor-page"
+    style="display:none;">
+
+        <button
+        id="backCase"
+        class="back-btn">
+
+            ← CASE
+
+        </button>
+
+        <h2 id="caseEditorTitle">
+
+            CASE
+
+        </h2>
+
+        <!-- TITLE -->
+
+        <input
+        id="caseTitle"
+        type="text"
+        placeholder="TITLE">
+
+        <!-- MEDIA -->
+
+        <div class="media-box">
+
+            <input
+            id="caseMedia"
+            type="file"
+            accept="image/*,video/*">
+
+            <div
+            id="casePreview"
+            class="media-preview">
+
+                NO MEDIA
+
+            </div>
+
+        </div>
+
+        <!-- CONTENT -->
+
+        <textarea
+        id="caseContent"
+        placeholder="CONTENT"></textarea>
+
+
+<!-- CASE STATE -->
+<div class="setting-box">
+
+    <div class="setting-title">
+        CASE STATUS
+    </div>
+
+    <label class="setting-radio">
+        <input
+            type="radio"
+            name="caseState"
+            value="Active"
+            checked>
+        ACTIVE
+    </label>
+
+    <label class="setting-radio">
+        <input
+            type="radio"
+            name="caseState"
+            value="Closed">
+        CASE CLOSED
+    </label>
+
+    <div class="setting-desc">
+        ACTIVE : 사건 진행 중
+        <br>
+        CASE CLOSED : 사건 종결
+    </div>
+
+</div>
+
+
+        <!-- BUTTON -->
+
+        <div class="button-group">
+
+            <button id="saveCase">
+
+                SAVE
+
+            </button>
+
+            <button id="publishCase">
+
+                PUBLISH
+
+            </button>
+
+            <button id="unpublishCase">
+
+                UNPUBLISH
+
+            </button>
+
+            <button id="deleteCase">
+
+                DELETE
+
+            </button>
+
+        </div>
+
+        <!-- SAVE STATUS -->
+
+        <div
+        id="caseStatus"
+        class="save-status">
+
+            Saved
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ========================================================= -->
+<!-- CLUE -->
+<!-- ========================================================= -->
+
+<section
+id="clue"
+class="main-content"
+style="display:none;">
+
+    <!-- ========================= -->
+    <!-- CLUE LIST -->
+    <!-- ========================= -->
+
+    <div id="clueListPage">
+
+        <div class="toolbar">
+
+            <button id="addClue">
+
+                + ADD CLUE
+
+            </button>
+
+        </div>
+
+        <div id="clueList">
+
+            <!-- JS + Firebase -->
+
+        </div>
+
+    </div>
+
+    <!-- ========================= -->
+<!-- CLUE EDITOR -->
+<!-- ========================= -->
+
+<div
+id="clueEditorPage"
+class="editor-page"
+style="display:none;">
+
+    <button
+    id="backClue"
+    class="back-btn">
+
+        ← CLUE
+
+    </button>
+
+    <h2 id="clueEditorTitle">
+
+        CLUE
+
+    </h2>
+
+    <!-- TITLE -->
+
+    <input
+    id="clueTitle"
+    type="text"
+    placeholder="TITLE">
+
+    <!-- MEDIA -->
+
+    <div class="media-box">
+
+        <input
+        id="clueMedia"
+        type="file"
+        accept="image/*,video/*">
+
+        <div
+        id="cluePreview"
+        class="media-preview">
+
+            NO MEDIA
+
+        </div>
+
+    </div>
+
+    <!-- CONTENT -->
+
+    <textarea
+    id="clueContent"
+    placeholder="CONTENT"></textarea>
+
+  <!-- ==========================================================
+     PART 6-1
+     CLUE SETTING
+     ver.12.09
+========================================================== -->
+
+<div class="setting-box">
+
+    <div class="setting-title">
+
+        REPORT LIMIT
+
+    </div>
+
+    <label class="setting-radio">
+
+        <input
+        type="radio"
+        name="reportLock"
+        value="true"
+        checked>
+
+        제한 있음
+
+    </label>
+
+    <label class="setting-radio">
+
+        <input
+        type="radio"
+        name="reportLock"
+        value="false">
+
+        제한 없음
+
+    </label>
+
+    <div class="setting-desc">
+
+        제한 있음 : 이전 리포트 제출 후 다음 단서 공개<br>
+        제한 없음 : 바로 다음 단서 공개
+
+    </div>
+
+</div>
+
+<!-- BUTTON -->
+
+<div class="button-group">
+
+    <button id="saveClue">
+
+        SAVE
+
+    </button>
+
+    <button id="publishClue">
+
+        PUBLISH
+
+    </button>
+
+    <button id="unpublishClue">
+
+        UNPUBLISH
+
+    </button>
+
+    <button id="deleteClue">
+
+        DELETE
+
+    </button>
+
+</div>
+
+<!-- SAVE STATUS -->
+
+<div
+id="clueStatus"
+class="save-status">
+
+    Saved
+
+</div>
+
+</section>
+
+<!-- ========================================================= -->
+<!-- MESSAGE -->
+<!-- ========================================================= -->
+
+<section
+id="message"
+class="main-content"
+style="display:none;">
+
+    <!-- ========================= -->
+    <!-- MESSAGE LIST -->
+    <!-- ========================= -->
+
+    <div id="messageListPage">
+
+        <div class="toolbar">
+
+            <button id="addMessage">
+
+                + ADD MESSAGE
+
+            </button>
+
+        </div>
+
+        <div id="messageList">
+
+            <!-- JS + Firebase -->
+
+        </div>
+
+    </div>
+
+    <!-- ========================= -->
+    <!-- MESSAGE EDITOR -->
+    <!-- ========================= -->
+
+    <div
+    id="messageEditorPage"
+    class="editor-page"
+    style="display:none;">
+
+        <button
+        id="backMessage"
+        class="back-btn">
+
+            ← MESSAGE
+
+        </button>
+
+        <h2 id="messageEditorTitle">
+
+            MESSAGE
+
+        </h2>
+
+        <!-- TITLE -->
+
+        <input
+        id="messageTitle"
+        type="text"
+        placeholder="TITLE">
+
+        <!-- MEDIA -->
+
+        <div class="media-box">
+
+            <input
+            id="messageMedia"
+            type="file"
+            accept="image/*,video/*">
+
+            <div
+            id="messagePreview"
+            class="media-preview">
+
+                NO MEDIA
+
+            </div>
+
+        </div>
+
+        <!-- CONTENT -->
+
+        <textarea
+        id="messageContent"
+        placeholder="CONTENT"></textarea>
+
+        <!-- BUTTON -->
+
+        <div class="button-group">
+
+            <button id="saveMessage">
+
+                SAVE
+
+            </button>
+
+            <button id="publishMessage">
+
+                PUBLISH
+
+            </button>
+
+            <button id="unpublishMessage">
+
+                UNPUBLISH
+
+            </button>
+
+            <button id="deleteMessage">
+
+                DELETE
+
+            </button>
+
+        </div>
+
+        <!-- SAVE STATUS -->
+
+        <div
+        id="messageStatus"
+        class="save-status">
+
+            Saved
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ========================================================= -->
+<!-- PROFILE -->
+<!-- PART 6-5b PROFILE PAGE LAYOUT -->
+<!-- ver.12.10 -->
+<!-- ========================================================= -->
+
+<section
+id="profile"
+class="main-content"
+style="display:none;">
+
+    <!-- ========================= -->
+    <!-- PROFILE TAB -->
+    <!-- ========================= -->
+
+    <nav class="profile-tabs">
+
+        <button
+        class="profile-tab active"
+        data-profile="participant">
+            PARTICIPANT
+        </button>
+
+        <button
+        class="profile-tab"
+        data-profile="official">
+            OFFICIAL
+        </button>
+
+        <button
+        class="profile-tab"
+        data-profile="all">
+            ALL
+        </button>
+
+    </nav>
+
+
+    <!-- ===================================================== -->
+    <!-- PARTICIPANT -->
+    <!-- ===================================================== -->
+
+    <div
+    id="participant"
+    class="profile-content">
+
+        <!-- PARTICIPANT LIST PAGE -->
+
+        <div id="participantListPage">
+
+            <div id="participantList">
+                <!-- AUTO CREATE -->
+            </div>
+
+        </div>
+
+
+        <!-- PARTICIPANT DETAIL PAGE -->
+
+        <div
+        id="participantEditorPage"
+        style="display:none;">
+
+            <div class="profile-editor-header">
+
+                <button id="backParticipant">
+                    BACK
+                </button>
+
+                <h3 id="participantEditorTitle">
+                    PARTICIPANT REPORT
+                </h3>
+
+            </div>
+
+            <!-- ORIGINAL + ADMIN REVISION HISTORY -->
+
+            <div id="participantDetail">
+                <!-- AUTO LOAD -->
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ===================================================== -->
+    <!-- OFFICIAL -->
+    <!-- ===================================================== -->
+
+    <div
+    id="official"
+    class="profile-content"
+    style="display:none;">
+
+        <!-- OFFICIAL LIST PAGE -->
+
+        <div id="officialListPage">
+
+            <div id="officialList">
+                <!-- AUTO CREATE -->
+            </div>
+
+        </div>
+
+
+        <!-- OFFICIAL EDITOR PAGE -->
+
+        <div
+        id="officialEditorPage"
+        style="display:none;">
+
+            <div class="profile-editor-header">
+
+                <button id="backOfficial">
+                    BACK
+                </button>
+
+                <h3 id="officialEditorTitle">
+                    OFFICIAL REPORT
+                </h3>
+
+            </div>
+
+            <textarea
+            id="officialContent"
+            placeholder="공식 보고서 내용을 입력하세요.">
+            </textarea>
+
+            <div class="profile-editor-actions">
+
+                <button id="saveOfficial">
+                    SAVE
+                </button>
+
+                <button id="publishOfficial">
+                    PUBLISH
+                </button>
+
+                <button id="unpublishOfficial">
+                    UNPUBLISH
+                </button>
+
+            </div>
+
+            <div id="officialStatus"></div>
+
+            <!-- OFFICIAL ORIGINAL + REVISION HISTORY -->
+
+            <div id="officialHistory">
+                <!-- AUTO LOAD -->
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ===================================================== -->
+    <!-- ALL -->
+    <!-- ===================================================== -->
+
+    <div
+    id="all"
+    class="profile-content"
+    style="display:none;">
+
+        <!-- ALL LIST PAGE -->
+
+        <div id="allListPage">
+
+            <div class="toolbar">
+
+                <button id="selectAll">
+                    SELECT ALL
+                </button>
+
+                <button id="publishAll">
+                    PUBLISH
+                </button>
+
+                <button id="unpublishAll">
+                    UNPUBLISH
+                </button>
+
+            </div>
+
+            <div id="allList">
+                <!-- AUTO CREATE -->
+            </div>
+
+        </div>
+
+
+        <!-- ALL DETAIL / EDITOR PAGE -->
+
+        <div
+        id="allEditorPage"
+        style="display:none;">
+
+            <div class="profile-editor-header">
+
+                <button id="backAll">
+                    BACK
+                </button>
+
+                <h3 id="allEditorTitle">
+                    ALL REPORT
+                </h3>
+
+            </div>
+
+
+            <!-- PARTICIPANT COMBINED CONTENT -->
+
+            <div class="all-editor-section">
+
+                <h4>PARTICIPANT REPORTS</h4>
+
+                <textarea
+                id="allParticipantContent"
+                placeholder="참가자별 보고서 내용을 입력하세요.">
+                </textarea>
+
+            </div>
+
+
+            <!-- OFFICIAL CONTENT -->
+
+            <div class="all-editor-section">
+
+                <h4>OFFICIAL REPORT</h4>
+
+                <textarea
+                id="allOfficialContent"
+                placeholder="공식 보고서 내용을 입력하세요.">
+                </textarea>
+
+            </div>
+
+
+            <div class="profile-editor-actions">
+
+                <button id="saveAllClue">
+                    SAVE
+                </button>
+
+            </div>
+
+            <div id="allStatus"></div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ========================================================= -->
+<!-- END PART 6-5b -->
+<!-- ========================================================= -->
+
+
+<!-- ========================================================= -->
+<!-- FIREBASE -->
+<!-- ========================================================= -->
+
+<script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js"></script>
+
+<script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-compat.js"></script>
+
+<script src="js/firebase.js"></script>
+
+<!-- ========================================================= -->
+<!-- ADMIN -->
+<!-- ========================================================= -->
+
+<script src="js/admin.js"></script>
+
+</div>
+
+</body>
+
+</html>

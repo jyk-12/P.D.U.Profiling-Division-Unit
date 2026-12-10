@@ -1,0 +1,403 @@
+
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile Analysis System</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="login-container">
+
+    <h1>PROFILE ANALYSIS SYSTEM</h1>
+
+    <!-- PROFILE HEADER -->
+    <div class="profile-header">
+        <div class="profile-tag">
+            <span id="nickname"></span>
+        </div>
+        <div class="status-dot"></div>
+    </div>
+
+    <hr>
+
+    <!-- MAIN TAB -->
+    <nav class="main-tab">
+        <button class="tab-btn active" data-tab="case">CASE</button>
+        <button class="tab-btn" data-tab="clue">CLUE</button>
+        <button class="tab-btn" data-tab="profiling">PROFILING</button>
+        <button class="tab-btn" data-tab="message">MESSAGE</button>
+    </nav>
+
+
+    <!-- ==================================================
+         CASE
+    ================================================== -->
+
+    <div id="case" class="tab-content active">
+
+        <!-- CASE LIST -->
+        <div id="caseListPage">
+
+            <div class="case-box">
+                <p><strong>CASE FILES</strong></p>
+                <div class="list-box" id="caseList">
+                    <!-- 관리자에게 등록된 사건 목록 표시 -->
+                </div>
+            </div>
+
+        </div>
+
+        <!-- CASE DETAIL -->
+        <div id="caseDetailPage" hidden>
+
+            <div class="case-box">
+
+                <div class="detail-toolbar">
+                    <button type="button" id="backCaseList">
+                        ← BACK TO CASES
+                    </button>
+                </div>
+
+                <div id="caseDetailStatus"></div>
+
+                <p><strong id="caseDetailTitle">CASE</strong></p>
+
+                <!-- CASE MEDIA | ver.12.11 --> <div id="caseDetailMedia"></div>
+
+                <div id="caseDetailContent">
+
+                    <!-- 기존 CASE 설명 보존 -->
+
+                    <br>
+
+                    <p>
+                        최근 여러 장소에서 설명하기 어려운 흔적들이<br>
+                        잇따라 발견되고 있습니다.
+                    </p>
+
+                    <br>
+
+                    <p>
+                        개별적으로는 특별한 의미를 찾기 어렵지만,<br>
+                        일부에서는 서로 연관되어 있을 가능성이
+                        제기되고 있습니다.
+                    </p>
+
+                    <br>
+
+                    <p>
+                        현재 하나의 <strong>존재</strong>가 관련되어 있을
+                        가능성이 제기되고 있으나,<br>
+                        이를 입증할 객관적인 물증은
+                        확보되지 않았습니다.
+                    </p>
+
+                    <br>
+
+                    <p>
+                        프로파일 분석팀은 공개되는 단서와 흔적을 분석하여<br>
+                        각 흔적의 연관성을 파악하고,<br>
+                        <strong>존재의 정체를 특정해야 합니다.</strong>
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==================================================
+         CLUE
+    ================================================== -->
+
+    <div id="clue" class="tab-content">
+
+        <!-- CLUE LIST -->
+        <div id="clueListPage">
+
+            <div class="case-box">
+                <p><strong>AVAILABLE CLUES</strong></p>
+
+                <div class="list-box" id="clueList">
+                    <!-- 공개된 단서만 표시 -->
+                </div>
+            </div>
+
+        </div>
+
+        <!-- CLUE DETAIL -->
+        <div id="clueDetailPage" hidden>
+
+            <div class="case-box">
+
+                <div class="detail-toolbar">
+                    <button type="button" id="backClueList">
+                        ← BACK TO CLUES
+                    </button>
+                </div>
+
+                <p><strong id="clueDetailTitle">CLUE</strong></p>
+
+                <div id="clueDetailMedia"></div>
+
+                <div id="clueDetailContent"></div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==================================================
+         PROFILING
+    ================================================== -->
+
+    <div id="profiling" class="tab-content">
+
+        <nav class="sub-tab">
+
+            <button class="sub-btn active" data-sub="start">
+                START
+            </button>
+
+            <button class="sub-btn" data-sub="myreport">
+                MY
+            </button>
+
+            <button class="sub-btn" data-sub="official">
+                OFFICIAL
+            </button>
+
+        </nav>
+
+
+        <!-- ==============================================
+             START
+        ============================================== -->
+
+        <div id="start" class="sub-content active">
+
+            <!-- 공개된 단서 선택 목록 -->
+            <div id="startListPage">
+
+                <div class="case-box">
+
+                    <p><strong>REPORT TARGET</strong></p>
+
+                    <p>
+                        분석할 단서를 선택하십시오.
+                    </p>
+
+                    <div class="list-box" id="startClueList">
+                        <!-- 공개된 단서 중 보고서 작성 가능한 항목 -->
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- 선택한 단서 보고서 작성 -->
+            <div id="startEditorPage" hidden>
+
+                <div class="case-box">
+
+                    <div class="detail-toolbar">
+                        <button type="button" id="backStartList">
+                            ← BACK TO REPORT LIST
+                        </button>
+                    </div>
+
+                    <p><strong>PROFILE REPORT</strong></p>
+
+                    <p id="reportTargetTitle"></p>
+
+                    <textarea
+                        id="reportInput"
+                        class="report-input"
+                        minlength="60"
+                        maxlength="300"
+                        placeholder="내용입력하기"
+                    ></textarea>
+
+                    <div class="report-count">0 / 300</div>
+
+                    <br><br>
+
+                    <div
+                        id="submitReport"
+                        class="submit-report"
+                        role="button"
+                        tabindex="0"
+                    >
+                        제출하기
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ==============================================
+             MY REPORT
+        ============================================== -->
+
+        <div id="myreport" class="sub-content">
+
+            <!-- MY LIST -->
+            <div id="myReportListPage">
+
+                <div class="case-box">
+
+                    <p><strong>MY REPORTS</strong></p>
+
+                    <div class="list-box" id="myReportList">
+                        <!-- 로그인한 참가자의 보고서만 표시 -->
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- MY DETAIL -->
+            <div id="myReportDetailPage" hidden>
+
+                <div class="case-box">
+
+                    <div class="detail-toolbar">
+                        <button type="button" id="backMyReportList">
+                            ← BACK TO MY REPORTS
+                        </button>
+                    </div>
+
+                    <p><strong id="myReportTitle">MY REPORT</strong></p>
+
+                    <div id="myReportContent"></div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ==============================================
+             OFFICIAL
+        ============================================== -->
+
+        <div id="official" class="sub-content">
+
+            <!-- OFFICIAL LIST -->
+            <div id="officialListPage">
+
+                <div class="case-box">
+
+                    <p><strong>OFFICIAL REPORTS</strong></p>
+
+                    <div class="list-box" id="officialList">
+                        <!-- 관리자가 공개한 공식 보고서만 표시 -->
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- OFFICIAL DETAIL -->
+            <div id="officialDetailPage" hidden>
+
+                <div class="case-box">
+
+                    <div class="detail-toolbar">
+                        <button type="button" id="backOfficialList">
+                            ← BACK TO OFFICIAL
+                        </button>
+                    </div>
+
+                    <p><strong id="officialDetailTitle">OFFICIAL REPORT</strong></p>
+
+                    <div id="officialDetailContent"></div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ==================================================
+         MESSAGE
+    ================================================== -->
+
+    <div id="message" class="tab-content">
+
+        <div class="case-box">
+
+            <div class="list-box" id="messageList">
+
+                <div class="list-item">
+                    <span class="unread-dot"></span>
+                    단서가 업데이트되었습니다.
+                </div>
+
+                <div class="list-item">
+                    <span class="unread-dot"></span>
+                    본부 공지가 등록되었습니다.
+                </div>
+
+                <div class="list-item">
+                    <span class="unread-dot"></span>
+                    새로운 개인 메시지가 도착했습니다.
+                </div>
+
+                <div class="list-item">
+                    본부 공지가 등록되었습니다.
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ================= FIREBASE ================= -->
+
+<script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore-compat.js"></script>
+
+<script src="js/firebase.js"></script>
+
+<!-- ================= LOGIN CHECK ================= -->
+
+<script>
+    const nickname = localStorage.getItem("nickname");
+
+    if (!nickname) {
+        window.location.href = "index.html";
+    }
+
+    document.getElementById("nickname").textContent =
+        nickname || "";
+</script>
+
+<!-- ================= MAIN SCRIPT ================= -->
+
+<script src="js/script.js"></script>
+
+</body>
+</html>

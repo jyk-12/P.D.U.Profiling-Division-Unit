@@ -1,0 +1,1276 @@
+/* =========================================================
+   RESET
+========================================================= */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+
+    scroll-behavior:smooth;
+
+}
+
+body{
+
+    font-family:
+    "Segoe UI",
+    sans-serif;
+
+    color:#eefcf5;
+
+    min-height:100vh;
+
+    background:
+    radial-gradient(
+    circle at center,
+    #122340 0%,
+    #0b182b 42%,
+    #081221 72%,
+    #050b14 100%);
+
+}
+
+/* =========================================================
+   CONTAINER
+========================================================= */
+
+.admin-container{
+
+    width:min(92%,760px);
+
+    margin:0 auto;
+
+    padding-top:85px;
+
+    padding-bottom:90px;
+
+}
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+header{
+
+    text-align:center;
+
+    margin-bottom:58px;
+
+}
+
+header h1{
+
+    font-size:30px;
+
+    letter-spacing:6px;
+
+    font-weight:700;
+
+    color:#74ffb2;
+
+    text-shadow:
+
+    0 0 10px rgba(116,255,178,.7),
+
+    0 0 28px rgba(116,255,178,.25);
+
+}
+
+header p{
+
+    margin-top:14px;
+
+    letter-spacing:7px;
+
+    font-size:13px;
+
+    color:#8efcc2;
+
+    opacity:.75;
+
+}
+
+/* =========================================================
+   MAIN TAB
+========================================================= */
+
+.main-tabs{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:14px;
+
+    flex-wrap:wrap;
+
+    margin-bottom:42px;
+
+}
+
+.main-tab{
+
+    min-width:132px;
+
+    height:52px;
+
+    border-radius:14px;
+
+    background:rgba(255,255,255,.04);
+
+    border:1px solid rgba(116,255,178,.15);
+
+    color:#c7d4d8;
+
+    font-size:15px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+.main-tab:hover{
+
+    color:#74ffb2;
+
+    border-color:#74ffb2;
+
+}
+
+.main-tab.active{
+
+    color:#74ffb2;
+
+    border-color:#74ffb2;
+
+    box-shadow:
+
+    0 0 18px rgba(116,255,178,.18);
+
+}
+
+/* =========================================================
+   PROFILE TAB
+========================================================= */
+
+.profile-tabs{
+
+    display:flex;
+
+    justify-content:center;
+
+    gap:12px;
+
+    flex-wrap:wrap;
+
+    margin-bottom:34px;
+
+}
+
+.profile-tab{
+
+    min-width:150px;
+
+    height:48px;
+
+    border-radius:12px;
+
+    background:rgba(255,255,255,.04);
+
+    border:1px solid rgba(116,255,178,.15);
+
+    color:#c7d4d8;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+.profile-tab.active{
+
+    color:#74ffb2;
+
+    border-color:#74ffb2;
+
+    box-shadow:
+
+    0 0 16px rgba(116,255,178,.18);
+
+}
+
+.profile-tab:hover{
+
+    color:#74ffb2;
+
+}
+
+/* =========================================================
+   CONTENT
+========================================================= */
+
+.main-content{
+
+    animation:fade .25s ease;
+
+}
+
+@keyframes fade{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(8px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/* =========================================================
+   TOOLBAR
+========================================================= */
+
+.toolbar{
+
+    display:flex;
+
+    justify-content:center;
+
+    margin-bottom:48px;
+
+}
+
+/* =========================================================
+   ADD BUTTON
+========================================================= */
+
+.toolbar button{
+
+    min-width:180px;
+
+    height:42px;
+
+    padding:0 22px;
+
+    border-radius:10px;
+
+    background:transparent;
+
+    border:1px solid rgba(116,255,178,.45);
+
+    color:#74ffb2;
+
+    font-size:14px;
+
+    font-weight:600;
+
+    letter-spacing:1px;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+.toolbar button:hover{
+
+    background:rgba(116,255,178,.08);
+
+    border-color:#74ffb2;
+
+    box-shadow:
+
+    0 0 16px rgba(116,255,178,.18);
+
+}
+
+/* =========================================================
+   LIST
+========================================================= */
+
+#caseList,
+#clueList,
+#messageList,
+#participantList,
+#officialList,
+#allList,
+#activityList{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:18px;
+
+}
+
+/* =========================================================
+   CARD
+========================================================= */
+
+.case-item,
+.clue-item,
+.message-item,
+.profile-item,
+.activity-item{
+
+    background:rgba(20,32,48,.45);
+
+    backdrop-filter:blur(10px);
+
+    -webkit-backdrop-filter:blur(10px);
+
+    border:1px solid rgba(116,255,178,.12);
+
+    border-radius:16px;
+
+    padding:22px;
+
+    transition:.25s;
+
+    cursor:pointer;
+
+}
+
+.case-item:hover,
+.clue-item:hover,
+.message-item:hover,
+.profile-item:hover,
+.activity-item:hover{
+
+    border-color:#74ffb2;
+
+    transform:translateY(-2px);
+
+    box-shadow:
+
+    0 0 18px rgba(116,255,178,.16);
+
+}
+
+/* =========================================================
+   CARD TITLE
+========================================================= */
+
+.case-title,
+.clue-title,
+.message-title,
+.profile-title{
+
+    font-size:18px;
+
+    font-weight:700;
+
+    color:white;
+
+    letter-spacing:1px;
+
+}
+
+/* =========================================================
+   CARD CONTENT
+========================================================= */
+
+.case-desc,
+.clue-desc,
+.message-desc,
+.profile-desc{
+
+    margin-top:10px;
+
+    color:#9db0b8;
+
+    font-size:14px;
+
+    line-height:1.7;
+
+}
+
+/* =========================================================
+   CARD FOOTER
+========================================================= */
+
+.card-footer{
+
+    margin-top:18px;
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+}
+
+/* =========================================================
+   STATUS
+========================================================= */
+
+.status{
+
+    padding:5px 12px;
+
+    border-radius:30px;
+
+    font-size:12px;
+
+    font-weight:600;
+
+}
+
+.status.publish{
+
+    color:#74ffb2;
+
+    border:1px solid rgba(116,255,178,.35);
+
+    background:rgba(116,255,178,.08);
+
+}
+
+.status.unpublish{
+
+    color:#aab7be;
+
+    border:1px solid rgba(255,255,255,.08);
+
+}
+
+.status.draft{
+
+    color:#ffd56c;
+
+    border:1px solid rgba(255,213,108,.3);
+
+    background:rgba(255,213,108,.08);
+
+}
+
+/* =========================================================
+   EMPTY
+========================================================= */
+
+.empty{
+
+    text-align:center;
+
+    padding:60px 20px;
+
+    color:#6d7f89;
+
+    border:1px dashed rgba(116,255,178,.12);
+
+    border-radius:16px;
+
+}
+
+/* =========================================================
+   EDITOR
+========================================================= */
+
+.editor-page{
+
+    display:none;
+
+    animation:fadeUp .25s ease;
+
+}
+
+@keyframes fadeUp{
+
+    from{
+
+        opacity:0;
+
+        transform:translateY(12px);
+
+    }
+
+    to{
+
+        opacity:1;
+
+        transform:translateY(0);
+
+    }
+
+}
+
+/* =========================================================
+   BACK
+========================================================= */
+
+.back-btn{
+
+    background:none;
+
+    border:none;
+
+    color:#74ffb2;
+
+    font-size:14px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    margin-bottom:30px;
+
+    transition:.2s;
+
+}
+
+.back-btn:hover{
+
+    color:#ffffff;
+
+}
+
+/* =========================================================
+   EDITOR TITLE
+========================================================= */
+
+.editor-page h2{
+
+    color:#74ffb2;
+
+    font-size:24px;
+
+    letter-spacing:2px;
+
+    margin-bottom:30px;
+
+}
+
+/* =========================================================
+   INPUT
+========================================================= */
+
+.editor-page input[type=text]{
+
+    width:100%;
+
+    height:46px;
+
+    background:rgba(255,255,255,.04);
+
+    border:1px solid rgba(116,255,178,.15);
+
+    border-radius:12px;
+
+    color:white;
+
+    padding:0 16px;
+
+    margin-bottom:18px;
+
+    transition:.25s;
+
+}
+
+.editor-page input[type=text]:focus{
+
+    outline:none;
+
+    border-color:#74ffb2;
+
+    box-shadow:0 0 12px rgba(116,255,178,.15);
+
+}
+
+.editor-page input::placeholder{
+
+    color:#7f919b;
+
+}
+
+/* =========================================================
+   TEXTAREA
+========================================================= */
+
+.editor-page textarea{
+
+    width:100%;
+
+    min-height:240px;
+
+    padding:18px;
+
+    resize:vertical;
+
+    border-radius:14px;
+
+    border:1px solid rgba(116,255,178,.15);
+
+    background:rgba(255,255,255,.04);
+
+    color:white;
+
+    line-height:1.8;
+
+    transition:.25s;
+
+}
+
+.editor-page textarea:focus{
+
+    outline:none;
+
+    border-color:#74ffb2;
+
+    box-shadow:0 0 12px rgba(116,255,178,.15);
+
+}
+
+/* =========================================================
+   MEDIA
+========================================================= */
+
+.media-box{
+
+    margin-bottom:20px;
+
+}
+
+.media-box input[type=file]{
+
+    margin-bottom:14px;
+
+}
+
+.media-preview{
+
+    min-height:220px;
+
+    border:1px dashed rgba(116,255,178,.25);
+
+    border-radius:14px;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    color:#6f858e;
+
+    overflow:hidden;
+
+    background:rgba(255,255,255,.03);
+
+}
+
+.media-preview img,
+
+.media-preview video{
+
+    width:100%;
+
+    display:block;
+
+    border-radius:10px;
+
+}
+
+/* =========================================================
+   BUTTON GROUP
+========================================================= */
+
+.button-group{
+
+    display:flex;
+
+    justify-content:center;
+
+    flex-wrap:wrap;
+
+    gap:12px;
+
+    margin-top:35px;
+
+}
+
+.button-group button{
+
+    min-width:110px;
+
+    height:40px;
+
+    border-radius:9px;
+
+    border:none;
+
+    color:white;
+
+    cursor:pointer;
+
+    font-size:13px;
+
+    font-weight:600;
+
+    transition:.25s;
+
+}
+
+/* SAVE */
+
+#saveCase,
+#saveClue,
+#saveMessage,
+#saveAll{
+
+    background:#347dff;
+
+}
+
+/* PUBLISH */
+
+#publishCase,
+#publishClue,
+#publishMessage,
+#publishAll{
+
+    background:#1fb16b;
+
+}
+
+/* UNPUBLISH */
+
+#unpublishCase,
+#unpublishClue,
+#unpublishMessage,
+#unpublishAll{
+
+    background:#68717a;
+
+}
+
+/* DELETE */
+
+#deleteCase,
+#deleteClue,
+#deleteMessage{
+
+    background:#b24545;
+
+}
+
+.button-group button:hover{
+
+    transform:translateY(-2px);
+
+    filter:brightness(1.05);
+
+}
+
+/* =========================================================
+   SCROLL
+========================================================= */
+
+::-webkit-scrollbar{
+
+    width:7px;
+
+}
+
+::-webkit-scrollbar-thumb{
+
+    background:#2b5d4a;
+
+    border-radius:10px;
+
+}
+
+::-webkit-scrollbar-track{
+
+    background:#08111d;
+
+}
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media(max-width:768px){
+
+    .admin-container{
+
+        width:94%;
+
+        padding-top:65px;
+
+    }
+
+    header h1{
+
+        font-size:24px;
+
+        letter-spacing:4px;
+
+    }
+
+    .main-tab{
+
+        min-width:110px;
+
+        height:46px;
+
+    }
+
+    .profile-tab{
+
+        min-width:120px;
+
+    }
+
+    .button-group{
+
+        flex-direction:column;
+
+    }
+
+    .button-group button{
+
+        width:100%;
+
+    }
+
+}
+
+
+/* ==========================================================
+   PART 6-5c
+   PROFILE DETAIL / EDITOR STYLE
+   ver.12.10
+========================================================== */
+
+/* =========================
+   PROFILE EDITOR HEADER
+========================= */
+
+.profile-editor-header{
+
+    display:flex;
+
+    align-items:center;
+
+    gap:18px;
+
+    margin-bottom:30px;
+
+}
+
+.profile-editor-header button{
+
+    background:transparent;
+
+    border:1px solid rgba(116,255,178,.3);
+
+    border-radius:9px;
+
+    padding:9px 16px;
+
+    color:#74ffb2;
+
+    font-size:13px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+.profile-editor-header button:hover{
+
+    background:rgba(116,255,178,.08);
+
+    border-color:#74ffb2;
+
+}
+
+.profile-editor-header h3{
+
+    color:#74ffb2;
+
+    font-size:21px;
+
+    letter-spacing:2px;
+
+}
+
+
+/* =========================
+   PROFILE TEXTAREA
+========================= */
+
+#officialContent,
+#allParticipantContent,
+#allOfficialContent{
+
+    width:100%;
+
+    min-height:240px;
+
+    padding:18px;
+
+    resize:vertical;
+
+    border-radius:14px;
+
+    border:1px solid rgba(116,255,178,.15);
+
+    background:rgba(255,255,255,.04);
+
+    color:white;
+
+    font-size:14px;
+
+    line-height:1.8;
+
+    transition:.25s;
+
+}
+
+#officialContent:focus,
+#allParticipantContent:focus,
+#allOfficialContent:focus{
+
+    outline:none;
+
+    border-color:#74ffb2;
+
+    box-shadow:0 0 12px rgba(116,255,178,.15);
+
+}
+
+#officialContent::placeholder,
+#allParticipantContent::placeholder,
+#allOfficialContent::placeholder{
+
+    color:#7f919b;
+
+}
+
+
+/* =========================
+   ALL EDITOR SECTION
+========================= */
+
+.all-editor-section{
+
+    margin-bottom:32px;
+
+}
+
+.all-editor-section h4{
+
+    margin-bottom:14px;
+
+    color:#74ffb2;
+
+    font-size:15px;
+
+    letter-spacing:1.5px;
+
+}
+
+
+/* =========================
+   PROFILE EDITOR ACTIONS
+========================= */
+
+.profile-editor-actions{
+
+    display:flex;
+
+    justify-content:center;
+
+    flex-wrap:wrap;
+
+    gap:12px;
+
+    margin-top:28px;
+
+}
+
+.profile-editor-actions button{
+
+    min-width:110px;
+
+    height:42px;
+
+    padding:0 22px;
+
+    border:1px solid transparent;
+
+    border-radius:9px;
+
+    color:white;
+
+    font-size:13px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+.profile-editor-actions button:hover{
+
+    transform:translateY(-2px);
+
+    filter:brightness(1.08);
+
+}
+
+#saveOfficial,
+#saveAllClue{
+
+    background:#347dff;
+
+}
+
+#publishOfficial{
+
+    background:#1fb16b;
+
+}
+
+#unpublishOfficial{
+
+    background:#68717a;
+
+}
+
+
+/* =========================
+   PROFILE HISTORY / STATUS
+========================= */
+
+#participantDetail,
+#officialHistory{
+
+    margin-top:30px;
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:16px;
+
+}
+
+#officialStatus,
+#allStatus{
+
+    margin-top:18px;
+
+    text-align:center;
+
+    color:#9db0b8;
+
+    font-size:13px;
+
+    line-height:1.7;
+
+}
+
+
+/* =========================
+   ALL TOOLBAR
+========================= */
+
+#allListPage .toolbar{
+
+    display:flex;
+
+    justify-content:center;
+
+    flex-wrap:wrap;
+
+    gap:12px;
+
+    margin-bottom:35px;
+
+}
+
+#allListPage .toolbar button{
+
+    min-width:130px;
+
+    height:42px;
+
+    padding:0 18px;
+
+    border-radius:9px;
+
+    background:transparent;
+
+    border:1px solid rgba(116,255,178,.35);
+
+    color:#74ffb2;
+
+    font-size:13px;
+
+    font-weight:600;
+
+    letter-spacing:1px;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+#allListPage .toolbar button:hover{
+
+    background:rgba(116,255,178,.08);
+
+    border-color:#74ffb2;
+
+}
+
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:768px){
+
+    .profile-editor-header{
+
+        align-items:flex-start;
+
+        flex-direction:column;
+
+        gap:14px;
+
+    }
+
+    .profile-editor-header h3{
+
+        font-size:19px;
+
+    }
+
+    .profile-editor-actions{
+
+        flex-direction:column;
+
+    }
+
+    .profile-editor-actions button{
+
+        width:100%;
+
+    }
+
+    #allListPage .toolbar button{
+
+        flex:1;
+
+        min-width:100px;
+
+    }
+
+}
+
+/* ==========================================================
+   END PART 6-5c
+========================================================== */
+
+
+/* ==========================================================
+   PART 7-1
+   MEDIA PREVIEW / REMOVE BUTTON
+   ver.12.11
+========================================================== */
+
+/* 미디어 미리보기 */
+.media-preview{
+    min-height:180px;
+    padding:14px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    gap:12px;
+}
+
+/* 이미지 및 영상 */
+.media-preview img,
+.media-preview video{
+    display:block;
+    width:100%;
+    max-height:360px;
+    object-fit:contain;
+    border-radius:10px;
+}
+
+/* 미디어 제거 버튼 */
+.media-preview button{
+    align-self:flex-end;
+    min-width:100px;
+    height:34px;
+    padding:0 14px;
+    margin-top:4px;
+
+    background:rgba(220,75,75,.08);
+    border:1px solid rgba(220,100,100,.4);
+    border-radius:8px;
+
+    color:#e99b9b;
+    font-size:12px;
+    font-weight:600;
+    letter-spacing:.5px;
+
+    cursor:pointer;
+    transition:.2s;
+}
+
+.media-preview button:hover{
+    background:rgba(220,75,75,.18);
+    border-color:#df7777;
+    color:#ffc1c1;
+}
+
+/* 모바일 */
+@media(max-width:768px){
+
+    .media-preview{
+        min-height:150px;
+        padding:10px;
+    }
+
+    .media-preview img,
+    .media-preview video{
+        max-height:260px;
+    }
+
+    .media-preview button{
+        width:auto;
+        min-width:100px;
+    }
+
+}
+
