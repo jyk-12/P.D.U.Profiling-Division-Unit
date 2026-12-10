@@ -1132,7 +1132,6 @@ getElement("backMyReportList")?.addEventListener("click", () => {
    END OF PART 16
 ================================================== */
 
-
 /* =========================================================
    17. OFFICIAL REPORT LIST
 ========================================================= */
@@ -1159,11 +1158,11 @@ function renderOfficialList() {
         return;
     }
 
-    publishedOfficial.forEach(clue => {
+    publishedOfficial.forEach((clue, index) => {
 
         makeListItem(
             officialList,
-            clue.title || "OFFICIAL REPORT",
+            `CLUE ${index + 1} | ${clue.title || "OFFICIAL REPORT"}`,
             "VIEW",
             () => openOfficialReport(clue)
         );
@@ -1183,28 +1182,13 @@ function openOfficialReport(clue) {
     hideElement(officialListPage);
     showElement(officialDetailPage);
 
-    setText(
-        getElement("officialDetailTitle"),
-        data.officialTitle || clue.title || "OFFICIAL REPORT"
-    );
+    getElement("officialDetailTitle").textContent =
+        clue.title || "OFFICIAL REPORT";
 
-    const content =
-        data.publishedOfficialContent ||
-        data.officialContent ||
-        "";
-
-    formatContent(getElement("officialDetailContent"), content);
+    getElement("officialDetailContent").innerHTML =
+        data.content || "";
 
 }
-
-getElement("backOfficialList")?.addEventListener("click", () => {
-
-    hideElement(officialDetailPage);
-    showElement(officialListPage);
-
-    selectedOfficial = null;
-
-});
 
 /* =========================================================
    18. FIRESTORE LISTENERS

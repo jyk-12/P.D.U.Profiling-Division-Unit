@@ -836,7 +836,7 @@ function renderList(type){
 
     }
 
-    dataStore[type].forEach(item=>{
+    dataStore[type].forEach((item,index)=>{
 
         const card=document.createElement("div");
 
@@ -846,7 +846,7 @@ function renderList(type){
 
             <div class="admin-card-title">
 
-                ${item.title||"NO TITLE"}
+                ${type.toUpperCase()} ${index + 1} | ${item.title || "NO TITLE"}
 
             </div>
 
@@ -1516,7 +1516,6 @@ function showEmptyMessage(element, message) {
     element.classList.add("empty-list");
 }
 
-
 /* ----------------------------------------------------------
    6-4-2
    AUTO PROFILE LIST
@@ -1551,10 +1550,10 @@ function renderProfileLists() {
 
         }
 
-        dataStore.clue.forEach(clue => {
+        dataStore.clue.forEach((clue, index) => {
 
             const button = createProfileButton(
-                clue.title,
+                `CLUE ${index + 1} | ${clue.title}`,
                 clue.id,
                 () => {
 
@@ -1614,7 +1613,6 @@ function renderProfileLists() {
     });
 
 }
-
 
 /* ----------------------------------------------------------
    6-4-3
