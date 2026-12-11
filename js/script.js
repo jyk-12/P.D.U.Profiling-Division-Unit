@@ -130,7 +130,7 @@ if (loginBtn) {
         "PrF24a1",
         "PrF38k7",
         "PrF45r8",
-        "PrF67k0",
+        "PrF67k0"
     ];
 
     const adminCode = "PrFM24a";
@@ -1580,4 +1580,3 @@ if (isMainPage && participantCode) {
     });
 
 }
-
