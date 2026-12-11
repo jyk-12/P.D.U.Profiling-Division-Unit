@@ -2805,7 +2805,6 @@ startActivityListener();
 /* ==========================================================
    PART 7-7
    TEST RESET
-   ver.12.11
 ========================================================== */
 
 document
@@ -2841,16 +2840,20 @@ document
             const participantSnapshot =
             await db.collection("participants").get();
 
-            const participantBatch =
-            db.batch();
+            if (!participantSnapshot.empty) {
 
-            participantSnapshot.forEach(doc => {
+                const batch =
+                db.batch();
 
-                participantBatch.delete(doc.ref);
+                participantSnapshot.forEach(doc => {
 
-            });
+                    batch.delete(doc.ref);
 
-            await participantBatch.commit();
+                });
+
+                await batch.commit();
+
+            }
 
             /* -------------------------
                ACTIVITY
@@ -2859,55 +2862,106 @@ document
             const activitySnapshot =
             await db.collection("activity").get();
 
-            const activityBatch =
-            db.batch();
+            if (!activitySnapshot.empty) {
 
-            activitySnapshot.forEach(doc => {
+                const batch =
+                db.batch();
 
-                activityBatch.delete(doc.ref);
+                activitySnapshot.forEach(doc => {
 
-            });
+                    batch.delete(doc.ref);
 
-            await activityBatch.commit();
+                });
+
+                await batch.commit();
+
+            }
 
             /* -------------------------
-               PROFILE REPORTS
+               PROFILE GROUPS
             ------------------------- */
 
             const groupSnapshot =
             await db.collection("profileGroups").get();
 
+            console.log(
+                "PROFILE GROUP COUNT :",
+                groupSnapshot.size
+            );
+
             for (const group of groupSnapshot.docs) {
+
+                console.log(
+                    "DELETE GROUP :",
+                    group.id
+                );
+
+                /* -------------------------
+                   REPORTS
+                ------------------------- */
 
                 const reportSnapshot =
                 await group.ref
                 .collection("reports")
                 .get();
 
+                console.log(
+                    "REPORT COUNT :",
+                    reportSnapshot.size
+                );
+
                 if (!reportSnapshot.empty) {
 
-                    const reportBatch =
+                    const batch =
                     db.batch();
 
                     reportSnapshot.forEach(report => {
 
-                        reportBatch.delete(report.ref);
+                        console.log(
+                            "DELETE REPORT :",
+                            report.id
+                        );
+
+                        batch.delete(report.ref);
 
                     });
 
-                    await reportBatch.commit();
+                    await batch.commit();
 
                 }
 
+                /* -------------------------
+                   GROUP DATA RESET
+                ------------------------- */
+
+                await group.ref.set({
+
+                    allContent: "",
+
+                    officialContent: "",
+
+                    officialOriginalContent: "",
+
+                    officialHistory: [],
+
+                    officialPublished: false
+
+                }, { merge: true });
+
             }
 
-            alert("테스트 데이터가 초기화되었습니다.");
+            alert(
+                "테스트 데이터 초기화 완료"
+            );
 
             location.reload();
 
         } catch (error) {
 
-            console.error("RESET ERROR :", error);
+            console.error(
+                "RESET ERROR :",
+                error
+            );
 
             alert(
                 "초기화 실패\n\n" +
