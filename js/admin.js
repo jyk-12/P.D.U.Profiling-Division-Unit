@@ -1538,7 +1538,7 @@ const profileElements = {
 ---------------------------------------------------------- */
 
 function profileGroupRef(clueId) {
-    return db.collection("profileGroups").doc(clueId);
+    return db.collection("").doc(clueId);
 }
 
 function profileReportRef(clueId) {
@@ -2349,7 +2349,7 @@ async function saveAllReports() {
    ALL SELECT / PUBLISH / UNPUBLISH
 ---------------------------------------------------------- */
 
-function selectAllProfileGroups() {
+function selectAll() {
 
     const checkboxes = document.querySelectorAll(
         "#allList .profile-select"
@@ -2497,7 +2497,7 @@ if (profileElements.saveAll) {
 if (profileElements.selectAll) {
     profileElements.selectAll.addEventListener(
         "click",
-        selectAllProfileGroups
+        selectAll
     );
 }
 
@@ -2882,7 +2882,7 @@ document
             ------------------------- */
 
             const groupSnapshot =
-            await db.collection("profileGroups").get();
+            await db.collection("").get();
 
             console.log(
                 "PROFILE GROUP COUNT :",
