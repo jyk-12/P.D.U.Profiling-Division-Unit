@@ -102,6 +102,8 @@ document.getElementById("activityTimeline");
 const backActivity =
 document.getElementById("backActivity");
 
+
+
 /*1-2*/
 /* ==========================================================
    PART 1-2
@@ -325,6 +327,126 @@ const editorMap = {
     }
 
 };
+
+/* ==========================================================
+   PART 2-1
+   ACTIVITY ENGINE ver.12.11
+========================================================== */
+
+const activityCollection =
+db.collection("activity");
+
+const activityState = {
+
+    logs : [],
+
+    selected : null,
+
+    filter : "all",
+
+    unsubscribe : null
+
+};
+
+function openActivityList(){
+
+    activityListPage.style.display = "block";
+
+    activityDetailPage.style.display = "none";
+
+    activityState.selected = null;
+
+}
+
+function openActivityDetail(id){
+
+    const log =
+    activityState.logs.find(
+
+        item => item.id === id
+
+    );
+
+    if(!log) return;
+
+    activityState.selected = log;
+
+    activityListPage.style.display = "none";
+
+    activityDetailPage.style.display = "block";
+
+    renderActivityDetail(log);
+
+}
+
+function destroyActivityListener(){
+
+    if(activityState.unsubscribe){
+
+        activityState.unsubscribe();
+
+        activityState.unsubscribe = null;
+
+    }
+
+}
+
+function startActivityListener(){
+
+    destroyActivityListener();
+
+    activityState.unsubscribe =
+
+    activityCollection
+
+    .orderBy("timestamp","desc")
+
+    .onSnapshot(snapshot=>{
+
+        activityState.logs = [];
+
+        snapshot.forEach(doc=>{
+
+            activityState.logs.push({
+
+                id : doc.id,
+
+                ...doc.data()
+
+            });
+
+        });
+
+        renderActivityList();
+
+    },error=>{
+
+        console.error(
+
+            "[Activity]",
+
+            error
+
+        );
+
+    });
+
+}
+
+function stopActivityListener(){
+
+    destroyActivityListener();
+
+}
+
+backActivity.addEventListener(
+
+    "click",
+
+    openActivityList
+
+);
+
 /* ==========================================================
    PART 2-1
    EDITOR ENGINE
@@ -2449,3 +2571,355 @@ function showProfileEditor(type){
     ).style.display = "block";
 
 }
+
+/* ==========================================================
+   PART 7-3
+   ACTIVITY RENDER
+   ver.12.11
+========================================================== */
+
+function renderActivityList(){
+
+    activityList.innerHTML = "";
+
+    if(!activityState.logs.length){
+
+        activityList.innerHTML = `
+
+            <div class="empty-message">
+
+                활동 기록이 없습니다.
+
+            </div>
+
+        `;
+
+        return;
+
+    }
+
+    activityState.logs.forEach(log=>{
+
+        const item =
+        document.createElement("div");
+
+        item.className = "activity-item";
+
+        item.innerHTML = `
+
+            <div class="activity-header">
+
+                <span class="activity-type ${log.type}">
+
+                    ${getActivityTypeLabel(log.type)}
+
+                </span>
+
+                <span class="activity-time">
+
+                    ${formatActivityTime(log.timestamp)}
+
+                </span>
+
+            </div>
+
+            <div class="activity-user">
+
+                ${log.nickname ?? "Unknown"}
+                (${log.code ?? "-"})
+
+            </div>
+
+            <div class="activity-message">
+
+                ${log.message ?? ""}
+
+            </div>
+
+        `;
+
+        item.addEventListener(
+
+            "click",
+
+            ()=>{
+
+                openActivityDetail(log.id);
+
+            }
+
+        );
+
+        activityList.appendChild(item);
+
+    });
+
+}
+
+/* ==========================================================
+   PART 7-4
+   ACTIVITY DETAIL ENGINE
+   ver.12.11
+========================================================== */
+
+function renderActivityDetail(log){
+
+    activityTimeline.innerHTML = `
+
+        <div class="activity-detail">
+
+            <div class="activity-detail-type">
+
+                ${getActivityTypeLabel(log.type)}
+
+            </div>
+
+            <div class="activity-detail-user">
+
+                ${log.nickname ?? "-"}
+                (${log.code ?? "-"})
+
+            </div>
+
+            <div class="activity-detail-message">
+
+                ${log.message ?? "-"}
+
+            </div>
+
+            <div class="activity-detail-time">
+
+                ${formatActivityTime(log.timestamp)}
+
+            </div>
+
+        </div>
+
+    `;
+
+}
+
+backActivity.addEventListener(
+
+    "click",
+
+    ()=>{
+
+        activityDetailPage.style.display = "none";
+
+        activityListPage.style.display = "block";
+
+        activityState.selected = null;
+
+    }
+
+);
+
+/* ==========================================================
+   PART 7-5
+   ACTIVITY UTIL
+   ver.12.11
+========================================================== */
+
+function formatActivityTime(timestamp){
+
+    if(!timestamp){
+
+        return "-";
+
+    }
+
+    let date;
+
+    if(timestamp.toDate){
+
+        date = timestamp.toDate();
+
+    }else{
+
+        date = new Date(timestamp);
+
+    }
+
+    return date.toLocaleString(
+        "ko-KR",
+        {
+
+            year:"numeric",
+
+            month:"2-digit",
+
+            day:"2-digit",
+
+            hour:"2-digit",
+
+            minute:"2-digit"
+
+        }
+
+    );
+
+}
+
+function getActivityTypeLabel(type){
+
+    const label = {
+
+        login : "LOGIN",
+
+        clue : "CLUE",
+
+        case : "CASE",
+
+        message : "MESSAGE",
+
+        official : "OFFICIAL",
+
+        view : "VIEW"
+
+    };
+
+    return label[type] || "UNKNOWN";
+
+}
+
+function clearActivity(){
+
+    activityState.logs = [];
+
+    activityState.selected = null;
+
+    activityList.innerHTML = "";
+
+    activityTimeline.innerHTML = "";
+
+}
+
+/* ==========================================================
+   PART 7-6
+   ACTIVITY INIT
+========================================================== */
+
+startActivityListener();
+
+/* ==========================================================
+   PART 7-7
+   TEST RESET
+   ver.12.11
+========================================================== */
+
+document
+.getElementById("resetTestData")
+?.addEventListener(
+
+    "click",
+
+    async () => {
+
+        const ok = confirm(
+
+            "테스트 데이터를 모두 초기화하시겠습니까?\n\n" +
+
+            "• 참가자\n" +
+
+            "• Activity\n" +
+
+            "• Profile Reports\n\n" +
+
+            "※ 되돌릴 수 없습니다."
+
+        );
+
+        if (!ok) return;
+
+        try {
+
+            /* -------------------------
+               PARTICIPANTS
+            ------------------------- */
+
+            const participantSnapshot =
+            await db.collection("participants").get();
+
+            const participantBatch =
+            db.batch();
+
+            participantSnapshot.forEach(doc => {
+
+                participantBatch.delete(doc.ref);
+
+            });
+
+            await participantBatch.commit();
+
+            /* -------------------------
+               ACTIVITY
+            ------------------------- */
+
+            const activitySnapshot =
+            await db.collection("activity").get();
+
+            const activityBatch =
+            db.batch();
+
+            activitySnapshot.forEach(doc => {
+
+                activityBatch.delete(doc.ref);
+
+            });
+
+            await activityBatch.commit();
+
+            /* -------------------------
+               PROFILE REPORTS
+            ------------------------- */
+
+            const groupSnapshot =
+            await db.collection("profileGroups").get();
+
+            for (const group of groupSnapshot.docs) {
+
+                const reportSnapshot =
+                await group.ref
+                .collection("reports")
+                .get();
+
+                if (!reportSnapshot.empty) {
+
+                    const reportBatch =
+                    db.batch();
+
+                    reportSnapshot.forEach(report => {
+
+                        reportBatch.delete(report.ref);
+
+                    });
+
+                    await reportBatch.commit();
+
+                }
+
+            }
+
+            alert("테스트 데이터가 초기화되었습니다.");
+
+            location.reload();
+
+        } catch (error) {
+
+            console.error("RESET ERROR :", error);
+
+            alert(
+                "초기화 실패\n\n" +
+                error.message
+            );
+
+        }
+
+    }
+
+);
+
+/* ==========================================================
+   END OF PART 7-7
+========================================================== */

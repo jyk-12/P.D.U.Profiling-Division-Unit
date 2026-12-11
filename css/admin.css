@@ -1271,6 +1271,56 @@ header p{
         width:auto;
         min-width:100px;
     }
+}
+
+.activity-type.login{
+    color:#3ddc84;
+}
+
+.activity-type.case{
+    color:#4da3ff;
+}
+
+.activity-type.clue{
+    color:#ffd54f;
+}
+
+.activity-type.message{
+    color:#d18cff;
+}
+
+.activity-type.official{
+    color:#ff6b6b;
+}
+
+/* ==========================================================
+   TEST RESET BUTTON
+========================================================== */
+
+#resetTestData{
+
+    padding:10px 18px;
+
+    border:none;
+
+    border-radius:8px;
+
+    background:#b71c1c;
+
+    color:#fff;
+
+    font-size:13px;
+
+    font-weight:700;
+
+    cursor:pointer;
+
+    transition:.2s;
 
 }
 
+#resetTestData:hover{
+
+    background:#d32f2f;
+
+}

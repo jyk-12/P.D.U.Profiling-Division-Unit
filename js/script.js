@@ -47,9 +47,11 @@ function showEmpty(container, message) {
 }
 
 function makeListItem(container, title, status, callback, className = "") {
+
     if (!container) return;
 
     const item = document.createElement("button");
+
     item.type = "button";
     item.className = `list-item ${className}`.trim();
 
@@ -62,12 +64,15 @@ function makeListItem(container, title, status, callback, className = "") {
     statusSpan.textContent = status || "";
 
     item.append(titleSpan, statusSpan);
+
     item.addEventListener("click", callback);
 
     container.appendChild(item);
+
 }
 
 function timestampValue(value) {
+
     if (!value) return 0;
 
     if (typeof value.toMillis === "function") {
@@ -79,6 +84,38 @@ function timestampValue(value) {
     }
 
     return 0;
+
+}
+
+/* =========================================================
+   1-1. ACTIVITY
+========================================================= */
+
+function writeActivity(type, message) {
+
+    const nickname =
+    localStorage.getItem("nickname");
+
+    const code =
+    localStorage.getItem("code");
+
+    if (!code) return Promise.resolve();
+
+    return db.collection("activity").add({
+
+        code,
+
+        nickname,
+
+        type,
+
+        message,
+
+        timestamp:
+        firebase.firestore.FieldValue.serverTimestamp()
+
+    });
+
 }
 
 /* =========================================================
@@ -104,13 +141,17 @@ if (loginBtn) {
         const code = getElement("code")?.value.trim() || "";
 
         if (!nickname) {
+
             alert("코드명을 입력해 주십시오.");
             return;
+
         }
 
         if (nickname.length > 8) {
+
             alert("코드명은 최대 8자까지 입력 가능합니다.");
             return;
+
         }
 
         // 관리자 로그인
@@ -121,6 +162,7 @@ if (loginBtn) {
 
             window.location.href = "admin.html";
             return;
+
         }
 
         // 참가자 로그인
@@ -132,29 +174,56 @@ if (loginBtn) {
             db.collection("participants")
                 .doc(code)
                 .set({
+
                     nickname: nickname,
                     code: code,
-                    loginTime: firebase.firestore.FieldValue.serverTimestamp(),
+
+                    loginTime:
+                    firebase.firestore.FieldValue.serverTimestamp(),
+
                     online: true
+
                 })
-                .then(() => {
+
+                .then(async () => {
 
                     console.log("참가자 저장 완료");
 
-                    hideElement(getElement("loginSection"));
-                    showElement(getElement("loadingSection"));
+                    await writeActivity(
+
+                        "login",
+
+                        "로그인"
+
+                    );
+
+                    hideElement(
+                        getElement("loginSection")
+                    );
+
+                    showElement(
+                        getElement("loadingSection")
+                    );
 
                     startLoading();
 
                 })
+
                 .catch(error => {
 
-                    console.error("Firestore 오류 :", error);
-                    alert("Firestore 저장 실패");
+                    console.error(
+                        "Firestore 오류 :",
+                        error
+                    );
+
+                    alert(
+                        "Firestore 저장 실패"
+                    );
 
                 });
 
             return;
+
         }
 
         alert("등록되지 않은 접속 코드입니다.");
@@ -496,13 +565,22 @@ function renderCases() {
 }
 
 
+
 /* =========================================================
    10-2. OPEN CASE
 ========================================================= */
 
-function openCase(item) {
+async function openCase(item) {
 
     selectedCase = item;
+
+    await writeActivity(
+
+        "case",
+
+        "사건파일 열람"
+
+    );
 
     hideElement(caseListPage);
     showElement(caseDetailPage);
@@ -512,33 +590,41 @@ function openCase(item) {
         isCaseClosed(item) ? "CASE CLOSED" : "ACTIVE"
     );
 
-    setText(getElement("caseDetailTitle"), item.title);
+    setText(
+        getElement("caseDetailTitle"),
+        item.title
+    );
 
     // CASE MEDIA
-    const media = getElement("caseDetailMedia");
+    const media =
+    getElement("caseDetailMedia");
 
     if (media) {
 
         media.innerHTML = "";
 
         const mediaUrl =
-            typeof item.media === "string"
-                ? item.media.trim()
-                : "";
+        typeof item.media === "string"
+            ? item.media.trim()
+            : "";
 
-        if (/^https?:\/\//i.test(mediaUrl)) {
+        if (/^https?:\/\/./i.test(mediaUrl)) {
 
             let mediaElement;
 
             if (/\.(mp4|mov|webm|ogg)(?:$|[?#])/i.test(mediaUrl)) {
 
-                mediaElement = document.createElement("video");
+                mediaElement =
+                document.createElement("video");
+
                 mediaElement.controls = true;
                 mediaElement.playsInline = true;
 
             } else {
 
-                mediaElement = document.createElement("img");
+                mediaElement =
+                document.createElement("img");
+
                 mediaElement.alt = "CASE IMAGE";
 
             }
@@ -555,8 +641,11 @@ function openCase(item) {
     }
 
     formatContent(
+
         getElement("caseDetailContent"),
+
         item.content
+
     );
 
 }
@@ -674,7 +763,15 @@ function renderClues() {
    11-2. OPEN CLUE
 ================================================== */
 
-function openClue(item) {
+async function openClue(item) {
+
+    await writeActivity(
+
+        "clue",
+
+        `단서 열람 : ${item.title}`
+
+    );
 
     markClueAsRead(item.id);
     renderClues();
@@ -682,7 +779,10 @@ function openClue(item) {
     hideElement(clueListPage);
     showElement(clueDetailPage);
 
-    setText(getElement("clueDetailTitle"), item.title);
+    setText(
+        getElement("clueDetailTitle"),
+        item.title
+    );
 
     // CLUE MEDIA
 
@@ -697,7 +797,7 @@ function openClue(item) {
                 ? item.media.trim()
                 : "";
 
-        if (/^https?:\/\//i.test(mediaUrl)) {
+        if (/^https?:\/\/./i.test(mediaUrl)) {
 
             let mediaElement;
 
@@ -726,8 +826,11 @@ function openClue(item) {
     }
 
     formatContent(
+
         getElement("clueDetailContent"),
+
         item.content
+
     );
 
 }
@@ -1184,6 +1287,37 @@ function openOfficialReport(clue) {
 }
 
 /* =========================================================
+   17-1. OPEN OFFICIAL REPORT
+========================================================= */
+
+async function openOfficialReport(clue) {
+
+    await writeActivity(
+
+        "official",
+
+        `오피셜 열람 : ${clue.title}`
+
+    );
+
+    selectedOfficial = clue;
+
+    const data = officialData[clue.id];
+
+    if (!data || data.officialPublished !== true) return;
+
+    hideElement(officialListPage);
+    showElement(officialDetailPage);
+
+    getElement("officialDetailTitle").textContent =
+        clue.title || "OFFICIAL REPORT";
+
+    getElement("officialDetailContent").innerHTML =
+        data.content || "";
+
+}
+
+/* =========================================================
    17-2. OFFICIAL BACK BUTTON
    ver.12.11
 ========================================================= */
@@ -1351,7 +1485,15 @@ function renderMessages() {
 
 }
 
-function openMessage(item) {
+async function openMessage(item) {
+
+    await writeActivity(
+
+        "message",
+
+        `메시지 열람 : ${item.title}`
+
+    );
 
     markMessageAsRead(item.id);
     renderMessages();
@@ -1380,7 +1522,7 @@ function openMessage(item) {
             ? item.media.trim()
             : "";
 
-    if (/^https?:\/\//i.test(mediaUrl)) {
+    if (/^https?:\/\/./i.test(mediaUrl)) {
 
         let mediaElement;
 

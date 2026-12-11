@@ -864,7 +864,7 @@ button{
 }
 
 #caseList .case-status.closed {
-    color: #8a929c;
+    color: #f76765;
 }
 
 #caseList .case-card.closed {
@@ -1266,3 +1266,4 @@ button{
         font-size: 14px;
     }
 }
+
