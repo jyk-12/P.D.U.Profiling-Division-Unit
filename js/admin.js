@@ -1538,7 +1538,7 @@ const profileElements = {
 ---------------------------------------------------------- */
 
 function profileGroupRef(clueId) {
-    return db.collection("").doc(clueId);
+    return db.collection("profileGroups").doc(clueId);
 }
 
 function profileReportRef(clueId) {
@@ -1593,16 +1593,24 @@ function createProfileButton(title, clueId, callback) {
 
 function getProfileReports(clueId) {
 
+    console.log("[PROFILE] clueId =", clueId);
+
     return profileReportRef(clueId).get()
         .then(snapshot => {
+
+            console.log("[PROFILE] report count =", snapshot.size);
 
             const reports = [];
 
             snapshot.forEach(doc => {
+
+                console.log("[PROFILE]", doc.id, doc.data());
+
                 reports.push({
                     id: doc.id,
                     ...doc.data()
                 });
+
             });
 
             return reports;
