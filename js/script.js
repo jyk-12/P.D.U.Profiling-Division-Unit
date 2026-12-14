@@ -1281,8 +1281,9 @@ function openOfficialReport(clue) {
     getElement("officialDetailTitle").textContent =
         clue.title || "OFFICIAL REPORT";
 
+    // ★ 수정
     getElement("officialDetailContent").innerHTML =
-        data.content || "";
+        data.officialContent || "";
 
 }
 
@@ -1312,8 +1313,9 @@ async function openOfficialReport(clue) {
     getElement("officialDetailTitle").textContent =
         clue.title || "OFFICIAL REPORT";
 
+    // ★ 수정
     getElement("officialDetailContent").innerHTML =
-        data.content || "";
+        data.officialContent || "";
 
 }
 
